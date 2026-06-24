@@ -260,8 +260,8 @@
     <div class="loading-state" id="detalleLoading"><div class="spinner"></div><p>Cargando datos</p></div>
     <div id="detalleContent" style="display:none;">
 
-      <!-- Tab General -->
-      <div class="tab-panel active" id="panelGeneral">
+      <!-- General (siempre visible) -->
+      <div id="panelGeneral">
         <div class="detail-body">
           <div class="section">
             <div class="section-header"><div class="section-title">Rendimiento global</div><div class="section-line"></div></div>
@@ -326,8 +326,8 @@
         </div>
       </div>
 
-      <!-- Tab Interno -->
-      <div class="tab-panel" id="panelInterno">
+      <!-- Interno: se añade debajo del General cuando la pestaña está activa -->
+      <div id="panelInterno" style="display:none;">
         <div class="detail-body">
           <div class="interno-banner">
             <div class="interno-banner-dot"></div>
@@ -566,8 +566,8 @@
     state.tab = tab;
     document.getElementById('tabBtnGeneral').className = 'tab-btn' + (tab==='general'?' active':'');
     document.getElementById('tabBtnInterno').className = 'tab-btn tab-interno' + (tab==='interno'?' active':'');
-    document.getElementById('panelGeneral').className = 'tab-panel' + (tab==='general'?' active':'');
-    document.getElementById('panelInterno').className = 'tab-panel' + (tab==='interno'?' active':'');
+    // panelGeneral siempre visible; panelInterno se añade debajo en modo interno
+    document.getElementById('panelInterno').style.display = (tab==='interno') ? 'block' : 'none';
   }
 
   // ── Render detalle ───────────────────────────────
